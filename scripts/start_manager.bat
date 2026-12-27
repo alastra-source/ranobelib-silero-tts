@@ -1,2 +1,4 @@
 @echo off
-start "" "C:\silero_venv\Scripts\pythonw.exe" "%~dp0silero_manager.py"
+cd /d "%~dp0.."
+python manager\silero_manager.py
+pause

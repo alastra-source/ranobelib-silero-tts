@@ -148,6 +148,7 @@
         const blob = await synthesizeChunk(text);
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
+        audio.playbackRate = settings.rate;
         currentAudio = audio;
         audio.onended = () => { URL.revokeObjectURL(url); currentAudio = null; resolve(); };
         audio.onerror = () => { URL.revokeObjectURL(url); currentAudio = null; reject(new Error('Ошибка воспроизведения')); };
